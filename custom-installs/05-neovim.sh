@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ubuntu's apt neovim package lags upstream, so install the latest release
+# binary directly instead.
+NVIM_VERSION="v0.12.4"
+INSTALL_DIR="/opt/nvim-linux-x86_64"
+
+if [ -x "$INSTALL_DIR/bin/nvim" ] && "$INSTALL_DIR/bin/nvim" --version | head -n1 | grep -qF "${NVIM_VERSION#v}"; then
+  echo "neovim $NVIM_VERSION already installed, skipping"
+  exit 0
+fi
+
+echo "Installing neovim $NVIM_VERSION..."
+tmp_tar="$(mktemp --suffix=.tar.gz)"
+curl -fsSL "https://github.com/neovim/neovim/releases/download/${NVIM_VERSION}/nvim-linux-x86_64.tar.gz" -o "$tmp_tar"
+
+sudo rm -rf "$INSTALL_DIR"
+sudo tar -C /opt -xzf "$tmp_tar"
+rm -f "$tmp_tar"
+
+sudo ln -sf "$INSTALL_DIR/bin/nvim" /usr/local/bin/nvim

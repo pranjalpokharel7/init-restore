@@ -108,6 +108,11 @@ installs extensions from `custom-installs/vscode-extensions.txt` — kept
 alongside the script rather than in `packages/` so the script is
 self-contained and doesn't depend on the `$IN_DIR` argument).
 
+Neovim is also installed this way, via `custom-installs/05-neovim.sh`
+(downloads the latest release binary to `/opt/nvim-linux-x86_64` and
+symlinks it into `/usr/local/bin`, since Ubuntu's apt package lags
+upstream — bump `NVIM_VERSION` in the script to update).
+
 To add a new one: copy `custom-installs/TEMPLATE.sh.example` to
 `custom-installs/NN-toolname.sh`, fill in the install command, and
 `chmod +x` it. Make it idempotent (check `command -v <tool>` first) so
@@ -119,7 +124,6 @@ Anything not covered by 4a or 4b still needs manual attention:
 |---|---|
 | Rust (rustup/cargo), if you want it back | `curl https://sh.rustup.rs -sSf \| sh` — or turn this into a `custom-installs/` script |
 | VS Code Server | Regenerates automatically when VS Code Remote-SSH/WSL reconnects |
-| Neovim (release build) | Reinstall via package manager or official release — **not** a Debug build |
 | nvim plugins (`.local/share/nvim`) | Launch nvim once — lazy.nvim reinstalls plugins from `lazy-lock.json` in your config |
 | Python venv / node_modules / .next inside any project | `pip install -r requirements.txt`, `npm install`, `next build` respectively, from within the cloned project |
 
