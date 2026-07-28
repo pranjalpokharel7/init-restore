@@ -11,10 +11,6 @@ curl
 dash
 debianutils
 diffutils
-docker-buildx-plugin
-docker-ce
-docker-ce-cli
-docker-compose-plugin
 eza
 findutils
 g++
@@ -28,7 +24,6 @@ jq
 libattr1
 login
 make
-mosh
 msodbcsql18
 ncurses-base
 ncurses-bin
@@ -45,8 +40,6 @@ ripgrep
 sqlite3
 tmux
 tree
-ubuntu-minimal
-ubuntu-wsl
 unixodbc
 unixodbc-dev
 util-linux

@@ -6,7 +6,7 @@ set -euo pipefail
 # restoring the home directory backup (see RESTORE.md).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IN_DIR="${1:-$HOME/projects/backup-script/packages}"
+IN_DIR="${1:-$HOME/Documents/init-restore/packages}"
 CUSTOM_DIR="$SCRIPT_DIR/custom-installs"
 
 if [ ! -d "$IN_DIR" ]; then

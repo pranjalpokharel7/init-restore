@@ -1,7 +1,5 @@
 isort
 mypy
-posting
 pyright
 ruff
-tmuxp
 yt-dlp
