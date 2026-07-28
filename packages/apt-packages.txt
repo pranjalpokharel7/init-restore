@@ -5,7 +5,6 @@ bsdutils
 bubblewrap
 ca-certificates
 cmake
-containerd.io
 coreutils
 curl
 dash
@@ -24,14 +23,9 @@ jq
 libattr1
 login
 make
-msodbcsql18
 ncurses-base
 ncurses-bin
 pipx
-postgresql
-postgresql-client-18
-postgresql-common
-postgresql-contrib
 python3-pip
 python3.12-venv
 redis
@@ -40,8 +34,6 @@ ripgrep
 sqlite3
 tmux
 tree
-unixodbc
-unixodbc-dev
 util-linux
 xclip
 zip
