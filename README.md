@@ -57,7 +57,7 @@ a package-list export/init pair for standard package managers, and a
 `custom-installs/` folder for tools with one-off install commands (curl
 installers, etc).
 
-### 4a. Standard packages (apt, npm globals, pipx, nvm/node, VS Code extensions)
+### 4a. Standard packages (apt, npm globals, pipx, nvm/node)
 
 On the **old machine**, before decommissioning it (or any time before —
 re-run it if the package set changes):
@@ -67,10 +67,10 @@ bash ./init-restore/export-packages.sh
 ```
 
 This writes `apt-packages.txt`, `npm-global-packages.txt`,
-`pipx-packages.txt`, `nvm-node-versions.txt`, and `vscode-extensions.txt`
-into `./init-restore/packages/`. This folder is **not** included
-in the home directory tarball, so copy it
-to the new machine separately, alongside the archive:
+`pipx-packages.txt`, and `nvm-node-versions.txt` into `./init-restore/packages/`
+(and `vscode-extensions.txt` into `./init-restore/custom-installs/`, see 4b).
+The `packages/` folder is **not** included in the home directory tarball, so
+copy it to the new machine separately, alongside the archive:
 
 ```bash
 scp -r ./init-restore/packages user@new-distro:/tmp/
@@ -85,8 +85,8 @@ bash ./init-resotore/init-packages.sh /tmp/packages
 ```
 
 This installs the apt packages, nvm + recorded node version(s), global npm
-packages, pipx tools, and VS Code extensions from those lists — then runs
-every script in `custom-installs/` (see below) as its last step.
+packages, and pipx tools from those lists — then runs every script in
+`custom-installs/` (see below) as its last step.
 
 ### 4b. Custom installers (curl-based tools, non-standard install steps)
 
@@ -101,6 +101,12 @@ named `NN-toolname.sh` (the number controls run order). `init-packages.sh`
 runs them all in sorted order automatically, as its last step. A failing
 script doesn't stop the others — failures are collected and printed in a
 summary at the end, so one dead URL doesn't block the rest of your setup.
+
+VS Code itself and its extensions are installed this way, via
+`custom-installs/04-vscode.sh` (downloads the latest stable `.deb`, then
+installs extensions from `custom-installs/vscode-extensions.txt` — kept
+alongside the script rather than in `packages/` so the script is
+self-contained and doesn't depend on the `$IN_DIR` argument).
 
 To add a new one: copy `custom-installs/TEMPLATE.sh.example` to
 `custom-installs/NN-toolname.sh`, fill in the install command, and

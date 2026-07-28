@@ -6,7 +6,7 @@ set -euo pipefail
 # restoring the home directory backup (see RESTORE.md).
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IN_DIR="${1:-$HOME/Documents/init-restore/packages}"
+IN_DIR="${1:-$SCRIPT_DIR/packages}"
 CUSTOM_DIR="$SCRIPT_DIR/custom-installs"
 
 if [ ! -d "$IN_DIR" ]; then
@@ -53,19 +53,6 @@ if [ -f "$IN_DIR/pipx-packages.txt" ]; then
   done < "$IN_DIR/pipx-packages.txt"
 else
   echo "Skipping pipx packages (no pipx-packages.txt found)"
-fi
-
-if [ -f "$IN_DIR/vscode-extensions.txt" ]; then
-  if command -v code >/dev/null 2>&1; then
-    echo "Installing VS Code extensions..."
-    while read -r ext; do
-      code --install-extension "$ext"
-    done < "$IN_DIR/vscode-extensions.txt"
-  else
-    echo "Skipping VS Code extensions: 'code' command not found" >&2
-  fi
-else
-  echo "Skipping VS Code extensions (no vscode-extensions.txt found)"
 fi
 
 # run custom install scripts (one file per package with non-standard
