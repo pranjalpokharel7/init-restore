@@ -40,18 +40,6 @@ else
   echo "Skipping nvm/node (no nvm-node-versions.txt found)"
 fi
 
-# install global npm packages
-if [ -f "$IN_DIR/npm-global-packages.txt" ]; then
-  if command -v npm >/dev/null 2>&1; then
-    echo "Installing global npm packages..."
-    xargs -a "$IN_DIR/npm-global-packages.txt" npm install -g
-  else
-    echo "Skipping npm globals: npm not found (install node first)" >&2
-  fi
-else
-  echo "Skipping npm globals (no npm-global-packages.txt found)"
-fi
-
 # install pipx global packages
 if [ -f "$IN_DIR/pipx-packages.txt" ]; then
   if ! command -v pipx >/dev/null 2>&1; then
