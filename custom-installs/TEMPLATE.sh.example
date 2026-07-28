@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Template for a custom install script.
+#
+# Naming: NN-name.sh, e.g. 01-claude-code.sh. The two-digit prefix controls
+# run order (scripts run in sorted order). Must be executable (chmod +x).
+#
+# Make it idempotent: check whether the tool is already installed before
+# doing anything, so re-running init_packages.sh doesn't repeat work or
+# fail on a second install attempt.
+
+if command -v some-tool >/dev/null 2>&1; then
+  echo "some-tool already installed, skipping"
+  exit 0
+fi
+
+curl -fsSL https://example.com/install.sh | bash
