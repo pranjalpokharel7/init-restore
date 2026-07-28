@@ -1,10 +1,7 @@
-amazonwebservices.amazon-q-vscode
 anthropic.claude-code
 eamodio.gitlens
 foxundermoon.shell-format
 github.copilot-chat
-humao.rest-client
-ms-ossdata.vscode-pgsql
 ms-python.black-formatter
 ms-python.debugpy
 ms-python.isort

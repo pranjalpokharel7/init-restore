@@ -90,28 +90,15 @@ packages, and pipx tools from those lists — then runs every script in
 
 ### 4b. Custom installers (curl-based tools, non-standard install steps)
 
-Some tools don't fit a package manager — e.g. Claude Code:
-
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
-These live as individual scripts in `custom-installs/`,
+Some tools don't fit a package manager (curl installers, release-binary
+downloads, etc). These live as individual scripts in `custom-installs/`,
 named `NN-toolname.sh` (the number controls run order). `init-packages.sh`
 runs them all in sorted order automatically, as its last step. A failing
 script doesn't stop the others — failures are collected and printed in a
 summary at the end, so one dead URL doesn't block the rest of your setup.
 
-VS Code itself and its extensions are installed this way, via
-`custom-installs/04-vscode.sh` (downloads the latest stable `.deb`, then
-installs extensions from `custom-installs/vscode-extensions.txt` — kept
-alongside the script rather than in `packages/` so the script is
-self-contained and doesn't depend on the `$IN_DIR` argument).
-
-Neovim is also installed this way, via `custom-installs/05-neovim.sh`
-(downloads the latest release binary to `/opt/nvim-linux-x86_64` and
-symlinks it into `/usr/local/bin`, since Ubuntu's apt package lags
-upstream — bump `NVIM_VERSION` in the script to update).
+Each script has a comment at the top explaining what it installs and any
+version variable you can bump — read those rather than looking here.
 
 To add a new one: copy `custom-installs/TEMPLATE.sh.example` to
 `custom-installs/NN-toolname.sh`, fill in the install command, and

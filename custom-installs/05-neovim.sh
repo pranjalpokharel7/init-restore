@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # Ubuntu's apt neovim package lags upstream, so install the latest release
-# binary directly instead.
+# binary directly instead: extracts to /opt/nvim-linux-x86_64 and symlinks
+# into /usr/local/bin. Bump NVIM_VERSION below to update.
 NVIM_VERSION="v0.12.4"
 INSTALL_DIR="/opt/nvim-linux-x86_64"
 
