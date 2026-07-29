@@ -9,6 +9,15 @@ set -euo pipefail
 # Make it idempotent: check whether the tool is already installed before
 # doing anything, so re-running init_packages.sh doesn't repeat work or
 # fail on a second install attempt.
+#
+# If the install pins a specific version, prompt for it (only when stdin
+# is a tty) and fall back to a hardcoded default otherwise:
+#
+#   SOME_TOOL_VERSION_DEFAULT="1.2.3"
+#   if [ -t 0 ]; then
+#     read -r -p "some-tool version to install [default: ${SOME_TOOL_VERSION_DEFAULT}]: " SOME_TOOL_VERSION
+#   fi
+#   SOME_TOOL_VERSION="${SOME_TOOL_VERSION:-$SOME_TOOL_VERSION_DEFAULT}"
 
 if command -v some-tool >/dev/null 2>&1; then
   echo "some-tool already installed, skipping"

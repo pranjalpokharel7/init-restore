@@ -4,9 +4,12 @@ set -euo pipefail
 # Installs Go from the official tarball, per the upstream install
 # instructions: wipes and re-extracts /usr/local/go (untarring over an
 # existing tree produces a broken install), then adds /usr/local/go/bin
-# and $HOME/go/bin (GOPATH/bin) to PATH via $HOME/.profile. Bump
-# GO_VERSION below to update.
-GO_VERSION="1.26.5"
+# and $HOME/go/bin (GOPATH/bin) to PATH via $HOME/.profile.
+GO_VERSION_DEFAULT="1.26.5"
+if [ -t 0 ]; then
+  read -r -p "Go version to install [default: ${GO_VERSION_DEFAULT}]: " GO_VERSION
+fi
+GO_VERSION="${GO_VERSION:-$GO_VERSION_DEFAULT}"
 
 if [ -x /usr/local/go/bin/go ] && /usr/local/go/bin/go version | grep -qF "go${GO_VERSION} "; then
   echo "go $GO_VERSION already installed, skipping"
