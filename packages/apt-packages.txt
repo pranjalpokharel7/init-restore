@@ -13,9 +13,12 @@ debianutils
 diffutils
 eza
 findutils
+flatpak
 fonts-firacode
 g++
 gdb
+git
+git-filter-repo
 grep
 gzip
 hostname
